@@ -1,10 +1,5 @@
 import PostCard from "@/components/PostCard";
 
-interface Post {
-  id: number, 
-  title: string,
-  body: string
-}
 
 
 const fetchPosts = async (): Promise<Post[]> => {
@@ -23,7 +18,9 @@ export default async function Home() {
   return (
     <main>
       <h2>Home</h2>
-      <PostCard title="some title" author="mario"/>
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post}/>
+      ))}
     </main>
   );
 }
